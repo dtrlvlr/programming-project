@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: popolink
+      POSTGRES_USER: ${DATABASE_USERNAME:-popolink}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD in .env}
+    volumes:
+      - popolink-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME:-popolink} -d popolink"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/popolink
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-popolink}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD in .env}
+      JWT_SECRET_BASE64: ${JWT_SECRET_BASE64:?Set JWT_SECRET_BASE64 in .env}
+      ANIMAL_API_SERVICE_KEY: ${ANIMAL_API_SERVICE_KEY:-}
+      ANIMAL_API_SYNC_ON_START: ${ANIMAL_API_SYNC_ON_START:-false}
+      ANIMAL_API_SCHEDULED_SYNC_ENABLED: ${ANIMAL_API_SCHEDULED_SYNC_ENABLED:-false}
+      ANIMAL_API_SYNC_INTERVAL_MS: ${ANIMAL_API_SYNC_INTERVAL_MS:-86400000}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
+      APP_IMAGE_DIR: /app/uploads/animals
+      MATCHER_EXECUTABLE: /app/native/matcher_cli
+    volumes:
+      - popolink-animal-images:/app/uploads/animals
+
+volumes:
+  popolink-postgres:
+  popolink-animal-images:

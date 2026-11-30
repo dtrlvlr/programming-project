@@ -1,0 +1,75 @@
+{
+  "adopterProfileUpsert": {
+    "homeType": "APARTMENT",
+    "hasYard": false,
+    "dailyAbsenceHours": 4.0,
+    "hasOtherPets": false,
+    "otherPetsAreDogs": false,
+    "preferredActivity": "MEDIUM",
+    "experienceLevel": 1,
+    "monthlyBudget": 300000,
+    "availableForRehoming": true
+  },
+  "adoptionRequest": {
+    "adopter": {
+      "id": "USER-001",
+      "name": "김보호",
+      "homeType": "APARTMENT",
+      "hasYard": false,
+      "dailyAbsenceHours": 4.0,
+      "hasOtherPets": false,
+      "otherPetsAreDogs": false,
+      "preferredActivity": "MEDIUM",
+      "experienceLevel": 1,
+      "monthlyBudget": 300000
+    },
+    "pets": [
+      {
+        "id": "SHELTER-001",
+        "name": "보리",
+        "breed": "믹스견",
+        "size": "SMALL",
+        "activity": "LOW",
+        "requiresYard": false,
+        "maxAloneHours": 8,
+        "compatibleWithDogs": true,
+        "compatibleWithCats": true,
+        "beginnerFriendly": true,
+        "monthlyCost": 180000,
+        "temperament": "차분함",
+        "healthNotes": "건강 상태 양호"
+      }
+    ]
+  },
+  "rehomingRequest": {
+    "pet": {
+      "id": "OWNER-001",
+      "name": "초롱이",
+      "breed": "믹스견",
+      "size": "MEDIUM",
+      "activity": "MEDIUM",
+      "requiresYard": false,
+      "maxAloneHours": 6,
+      "compatibleWithDogs": true,
+      "compatibleWithCats": false,
+      "beginnerFriendly": true,
+      "monthlyCost": 180000,
+      "temperament": "사람을 좋아함",
+      "healthNotes": "정기 검진 중"
+    }
+  },
+  "matchResponse": {
+    "results": [
+      {
+        "adopterId": "USER-001",
+        "petId": "SHELTER-001",
+        "eligible": true,
+        "matchPercent": 92,
+        "rejectionReason": "",
+        "reasons": ["선호 활동량과 잘 맞습니다."],
+        "adopterReport": "입양자용 상담 요약",
+        "shelterReport": "상담 참고 정보"
+      }
+    ]
+  }
+}
